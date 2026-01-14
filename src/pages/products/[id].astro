@@ -1,0 +1,16 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import ProductDetail from "../../features/product-detail/components/ProductDetail.vue";
+
+
+export const prerender = false;
+const { id } = Astro.params;
+---
+<Layout title="TechLaunch - Ürünler">
+   
+    <section class="max-w-6xl mx-auto px-4 mb-20">
+        <ProductDetail client:load id={id} />
+        <p class="text-gray-300">Bu sayfa, ürün ID'sine göre dinamik olarak oluşturulmuştur.</p>
+    </section>
+
+</Layout>

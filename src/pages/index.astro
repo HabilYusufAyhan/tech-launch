@@ -1,11 +1,45 @@
 ---
-import Welcome from '../components/Welcome.astro';
+// Import alanı (Sunucuda çalışır)
+import Products from '../features/products/components/Products';
+
 import Layout from '../layouts/Layout.astro';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+// Bir sunucu değişkeni tanımlayalım (sadece build anında çalışır)
+const features = [
+  { title: "Ultra Hafif", desc: "Sadece 140 gram ağırlığında." },
+  { title: "Yapay Zeka", desc: "Gürültüyü ortamına göre engeller." },
+  { title: "60 Saat Pil", desc: "Tek şarjla haftayı tamamla." },
+];
 ---
 
-<Layout>
-	<Welcome />
+<Layout title="TechLaunch - Geleceğin Sesi">
+  
+  <header class="text-center py-20 px-4">
+    <h1 class="text-5xl md:text-7xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-red-600 mb-6">
+      Sesin Geleceği
+    </h1>
+    <p class="text-xl text-gray-400 max-w-2xl mx-auto">
+      Yapay zeka destekli yeni nesil kulaklığımız ile tanışın. 
+      Siz sadece müziğe odaklanın, gerisini o halletsin.
+    </p>
+  </header>
+
+  <section class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 px-4 mb-20">
+    {features.map((item) => (
+      <div class="bg-slate-800 p-6 rounded-lg text-center hover:bg-slate-700 transition">
+        <h3 class="text-xl font-bold text-orange-400 mb-2">{item.title}</h3>
+        <p class="text-gray-300">{item.desc}</p>
+      </div>
+    ))}
+  </section>
+
+  <section class="bg-slate-800 py-16 px-4 text-center">
+    <h2 class="text-3xl font-bold mb-8">Ön Sipariş Verin</h2>
+    <p class="mb-8 text-gray-400">Sınırlı sayıda üretim için yerinizi ayırtın.</p>
+    
+
+
+  </section>
+
+ 
 </Layout>

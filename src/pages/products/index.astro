@@ -1,0 +1,41 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Products from "../../features/products/components/Products";
+// 1. Vue Bileşenini Import Et
+import ProductFilter from "../../features/products/components/ProductFilter.vue";
+
+// 2. Filtreler için şimdilik manuel veri (veya API'den çekebilirsin)
+const categories = ["Smartphones", "Laptops", "Fragrances", "Skincare", "Groceries"];
+const brands = ["Apple", "Samsung", "OPPO", "Huawei", "Microsoft Surface"];
+---
+
+<Layout title="TechLaunch - Ürünler">
+
+  <header class="text-center py-12 px-4">
+    <h1 class="text-5xl md:text-7xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-red-600 mb-6">
+      Ürünlerimiz
+    </h1>
+    <p class="text-xl text-gray-400 max-w-2xl mx-auto">
+      Yapay zeka destekli kulaklık ve aksesuar koleksiyonumuzu keşfedin.
+    </p>
+  </header>
+
+  <section class="max-w-7xl mx-auto px-4 mb-20">
+    <div class="flex flex-col lg:flex-row gap-8 items-start">
+      
+      <aside class="w-full lg:w-1/4 lg:sticky lg:top-4">
+        <ProductFilter 
+          client:load 
+          categories={categories} 
+          brands={brands} 
+        />
+      </aside>
+
+      <main class="w-full lg:w-3/4">
+        <Products client:load />
+      </main>
+
+    </div>
+  </section>
+
+</Layout>
