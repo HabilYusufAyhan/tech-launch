@@ -2,7 +2,7 @@ import { map } from "nanostores";
 
 // Başlangıç değerleri
 export const $filters = map({
-  categories: [],
+  category: "",
   brands: [],
   priceMin: 0,
   priceMax: 10000,

@@ -2,11 +2,15 @@
 import Layout from "../../layouts/Layout.astro";
 import Products from "../../features/products/components/Products";
 // 1. Vue Bileşenini Import Et
-import ProductFilter from "../../features/products/components/ProductFilter.vue";
+import ProductFilter from "../../features/products/components/filter/ProductFilter.vue";
+import fetchCategories from "../../features/products/services/fetchCategories";
+
 
 // 2. Filtreler için şimdilik manuel veri (veya API'den çekebilirsin)
-const categories = ["Smartphones", "Laptops", "Fragrances", "Skincare", "Groceries"];
-const brands = ["Apple", "Samsung", "OPPO", "Huawei", "Microsoft Surface"];
+const categories = await fetchCategories();
+
+
+
 ---
 
 <Layout title="TechLaunch - Ürünler">
@@ -27,7 +31,7 @@ const brands = ["Apple", "Samsung", "OPPO", "Huawei", "Microsoft Surface"];
         <ProductFilter 
           client:load 
           categories={categories} 
-          brands={brands} 
+        
         />
       </aside>
 
